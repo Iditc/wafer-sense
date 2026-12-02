@@ -1,0 +1,1000 @@
+{
+  "split": "val",
+  "rule": {
+    "k": 5,
+    "agree_min": 4,
+    "p_min": 0.9
+  },
+  "n_wafers": 25856,
+  "n_suspects": 85,
+  "share": 0.0033,
+  "by_class": {
+    "O.K.": {
+      "wafers": 22035,
+      "suspects": 35,
+      "share": 0.0016
+    },
+    "Center": {
+      "wafers": 647,
+      "suspects": 6,
+      "share": 0.0093
+    },
+    "Donut": {
+      "wafers": 83,
+      "suspects": 0,
+      "share": 0.0
+    },
+    "Edge-Loc": {
+      "wafers": 779,
+      "suspects": 21,
+      "share": 0.027
+    },
+    "Edge-Ring": {
+      "wafers": 1452,
+      "suspects": 6,
+      "share": 0.0041
+    },
+    "Loc": {
+      "wafers": 544,
+      "suspects": 13,
+      "share": 0.0239
+    },
+    "Near-full": {
+      "wafers": 21,
+      "suspects": 0,
+      "share": 0.0
+    },
+    "Random": {
+      "wafers": 117,
+      "suspects": 1,
+      "share": 0.0085
+    },
+    "Scratch": {
+      "wafers": 178,
+      "suspects": 3,
+      "share": 0.0169
+    }
+  },
+  "by_tier": {
+    "strong": 8,
+    "medium": 65,
+    "lot_consistent": 12
+  },
+  "suspects": [
+    {
+      "wafer_id": 713758,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9997,
+      "lot_labeled": 6,
+      "lot_defects": 2,
+      "lot_backs_model": 0,
+      "lot_backs_label": 2,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 683930,
+      "label": "Center",
+      "model_and_neighbors": "Donut",
+      "score": 0.9995,
+      "lot_labeled": 3,
+      "lot_defects": 2,
+      "lot_backs_model": 0,
+      "lot_backs_label": 1,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 182033,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "Edge-Ring",
+      "score": 0.9984,
+      "lot_labeled": 3,
+      "lot_defects": 3,
+      "lot_backs_model": 3,
+      "lot_backs_label": 0,
+      "tier": "strong"
+    },
+    {
+      "wafer_id": 688378,
+      "label": "Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9968,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 244700,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.9961,
+      "lot_labeled": 5,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 698094,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.9945,
+      "lot_labeled": 4,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 680942,
+      "label": "Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9937,
+      "lot_labeled": 5,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 783102,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.9937,
+      "lot_labeled": 3,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 764637,
+      "label": "Scratch",
+      "model_and_neighbors": "Edge-Ring",
+      "score": 0.9924,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 789143,
+      "label": "Center",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9918,
+      "lot_labeled": 6,
+      "lot_defects": 2,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 764890,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9907,
+      "lot_labeled": 6,
+      "lot_defects": 5,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 738434,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9897,
+      "lot_labeled": 6,
+      "lot_defects": 1,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 793398,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.988,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 620832,
+      "label": "Loc",
+      "model_and_neighbors": "Center",
+      "score": 0.988,
+      "lot_labeled": 0,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 721091,
+      "label": "O.K.",
+      "model_and_neighbors": "Loc",
+      "score": 0.9851,
+      "lot_labeled": 3,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 714648,
+      "label": "O.K.",
+      "model_and_neighbors": "Loc",
+      "score": 0.9842,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 58278,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "Edge-Ring",
+      "score": 0.9831,
+      "lot_labeled": 1,
+      "lot_defects": 1,
+      "lot_backs_model": 0,
+      "lot_backs_label": 1,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 764780,
+      "label": "O.K.",
+      "model_and_neighbors": "Center",
+      "score": 0.9831,
+      "lot_labeled": 6,
+      "lot_defects": 4,
+      "lot_backs_model": 4,
+      "lot_backs_label": 0,
+      "tier": "strong"
+    },
+    {
+      "wafer_id": 244698,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.9821,
+      "lot_labeled": 3,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 803120,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.982,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 677936,
+      "label": "Scratch",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9811,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 764397,
+      "label": "Random",
+      "model_and_neighbors": "Center",
+      "score": 0.9795,
+      "lot_labeled": 3,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 720229,
+      "label": "O.K.",
+      "model_and_neighbors": "Loc",
+      "score": 0.9783,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 695510,
+      "label": "O.K.",
+      "model_and_neighbors": "Center",
+      "score": 0.9782,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 764793,
+      "label": "O.K.",
+      "model_and_neighbors": "Center",
+      "score": 0.978,
+      "lot_labeled": 6,
+      "lot_defects": 5,
+      "lot_backs_model": 5,
+      "lot_backs_label": 0,
+      "tier": "strong"
+    },
+    {
+      "wafer_id": 7349,
+      "label": "O.K.",
+      "model_and_neighbors": "Loc",
+      "score": 0.9776,
+      "lot_labeled": 3,
+      "lot_defects": 2,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 803223,
+      "label": "Edge-Ring",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9766,
+      "lot_labeled": 6,
+      "lot_defects": 1,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 684634,
+      "label": "Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9727,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 777240,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9714,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 764880,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9713,
+      "lot_labeled": 4,
+      "lot_defects": 4,
+      "lot_backs_model": 0,
+      "lot_backs_label": 1,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 679888,
+      "label": "Center",
+      "model_and_neighbors": "Donut",
+      "score": 0.9682,
+      "lot_labeled": 6,
+      "lot_defects": 1,
+      "lot_backs_model": 0,
+      "lot_backs_label": 1,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 264658,
+      "label": "Edge-Ring",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.9662,
+      "lot_labeled": 5,
+      "lot_defects": 5,
+      "lot_backs_model": 0,
+      "lot_backs_label": 5,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 646615,
+      "label": "Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9662,
+      "lot_labeled": 5,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 59519,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9647,
+      "lot_labeled": 0,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 797306,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.9646,
+      "lot_labeled": 5,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 678335,
+      "label": "Loc",
+      "model_and_neighbors": "Center",
+      "score": 0.964,
+      "lot_labeled": 6,
+      "lot_defects": 1,
+      "lot_backs_model": 0,
+      "lot_backs_label": 1,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 654088,
+      "label": "Loc",
+      "model_and_neighbors": "Scratch",
+      "score": 0.9621,
+      "lot_labeled": 6,
+      "lot_defects": 1,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 794742,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "Random",
+      "score": 0.9619,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 412118,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9607,
+      "lot_labeled": 0,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 645879,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9605,
+      "lot_labeled": 3,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 764716,
+      "label": "Loc",
+      "model_and_neighbors": "Center",
+      "score": 0.9592,
+      "lot_labeled": 6,
+      "lot_defects": 4,
+      "lot_backs_model": 2,
+      "lot_backs_label": 2,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 743976,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "Edge-Ring",
+      "score": 0.9574,
+      "lot_labeled": 6,
+      "lot_defects": 3,
+      "lot_backs_model": 0,
+      "lot_backs_label": 2,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 795083,
+      "label": "Center",
+      "model_and_neighbors": "Loc",
+      "score": 0.9563,
+      "lot_labeled": 4,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 688172,
+      "label": "Center",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9546,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 758130,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9493,
+      "lot_labeled": 6,
+      "lot_defects": 2,
+      "lot_backs_model": 0,
+      "lot_backs_label": 2,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 100,
+      "label": "Edge-Ring",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.9493,
+      "lot_labeled": 3,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 698090,
+      "label": "O.K.",
+      "model_and_neighbors": "Center",
+      "score": 0.9489,
+      "lot_labeled": 4,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 687396,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.943,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 797130,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.9423,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 805619,
+      "label": "Edge-Ring",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9417,
+      "lot_labeled": 6,
+      "lot_defects": 1,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 682596,
+      "label": "O.K.",
+      "model_and_neighbors": "Center",
+      "score": 0.9404,
+      "lot_labeled": 2,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 688074,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9398,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 743969,
+      "label": "Edge-Ring",
+      "model_and_neighbors": "Scratch",
+      "score": 0.9332,
+      "lot_labeled": 6,
+      "lot_defects": 6,
+      "lot_backs_model": 0,
+      "lot_backs_label": 6,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 722461,
+      "label": "O.K.",
+      "model_and_neighbors": "Loc",
+      "score": 0.9327,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 769656,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.9322,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 793125,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9247,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 755382,
+      "label": "Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9198,
+      "lot_labeled": 6,
+      "lot_defects": 1,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 784395,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9188,
+      "lot_labeled": 5,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 744209,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9172,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 739228,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "Random",
+      "score": 0.9113,
+      "lot_labeled": 6,
+      "lot_defects": 1,
+      "lot_backs_model": 0,
+      "lot_backs_label": 1,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 713754,
+      "label": "Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9108,
+      "lot_labeled": 3,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 244716,
+      "label": "O.K.",
+      "model_and_neighbors": "Scratch",
+      "score": 0.9104,
+      "lot_labeled": 5,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 244704,
+      "label": "O.K.",
+      "model_and_neighbors": "Scratch",
+      "score": 0.9047,
+      "lot_labeled": 6,
+      "lot_defects": 1,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 795797,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.9023,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 684618,
+      "label": "Edge-Loc",
+      "model_and_neighbors": "O.K.",
+      "score": 0.9016,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 679959,
+      "label": "O.K.",
+      "model_and_neighbors": "Scratch",
+      "score": 0.7923,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 721349,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.7869,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 731210,
+      "label": "O.K.",
+      "model_and_neighbors": "Loc",
+      "score": 0.7839,
+      "lot_labeled": 4,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 772453,
+      "label": "O.K.",
+      "model_and_neighbors": "Center",
+      "score": 0.7799,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 695499,
+      "label": "O.K.",
+      "model_and_neighbors": "Scratch",
+      "score": 0.7768,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 684088,
+      "label": "O.K.",
+      "model_and_neighbors": "Scratch",
+      "score": 0.7756,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 755276,
+      "label": "O.K.",
+      "model_and_neighbors": "Loc",
+      "score": 0.7745,
+      "lot_labeled": 6,
+      "lot_defects": 2,
+      "lot_backs_model": 1,
+      "lot_backs_label": 0,
+      "tier": "strong"
+    },
+    {
+      "wafer_id": 803903,
+      "label": "O.K.",
+      "model_and_neighbors": "Scratch",
+      "score": 0.7719,
+      "lot_labeled": 5,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 726652,
+      "label": "Loc",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.7702,
+      "lot_labeled": 6,
+      "lot_defects": 2,
+      "lot_backs_model": 2,
+      "lot_backs_label": 0,
+      "tier": "strong"
+    },
+    {
+      "wafer_id": 790203,
+      "label": "Scratch",
+      "model_and_neighbors": "Loc",
+      "score": 0.7637,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 793393,
+      "label": "O.K.",
+      "model_and_neighbors": "Scratch",
+      "score": 0.757,
+      "lot_labeled": 4,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 743973,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Ring",
+      "score": 0.7537,
+      "lot_labeled": 6,
+      "lot_defects": 4,
+      "lot_backs_model": 3,
+      "lot_backs_label": 0,
+      "tier": "strong"
+    },
+    {
+      "wafer_id": 650922,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.7489,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 810582,
+      "label": "O.K.",
+      "model_and_neighbors": "Edge-Ring",
+      "score": 0.7476,
+      "lot_labeled": 6,
+      "lot_defects": 2,
+      "lot_backs_model": 1,
+      "lot_backs_label": 0,
+      "tier": "strong"
+    },
+    {
+      "wafer_id": 764887,
+      "label": "Center",
+      "model_and_neighbors": "O.K.",
+      "score": 0.7335,
+      "lot_labeled": 6,
+      "lot_defects": 6,
+      "lot_backs_model": 0,
+      "lot_backs_label": 3,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 652496,
+      "label": "O.K.",
+      "model_and_neighbors": "Loc",
+      "score": 0.7322,
+      "lot_labeled": 5,
+      "lot_defects": 1,
+      "lot_backs_model": 1,
+      "lot_backs_label": 0,
+      "tier": "strong"
+    },
+    {
+      "wafer_id": 655687,
+      "label": "Loc",
+      "model_and_neighbors": "Scratch",
+      "score": 0.7318,
+      "lot_labeled": 4,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 788331,
+      "label": "Edge-Ring",
+      "model_and_neighbors": "Scratch",
+      "score": 0.7314,
+      "lot_labeled": 6,
+      "lot_defects": 6,
+      "lot_backs_model": 0,
+      "lot_backs_label": 6,
+      "tier": "lot_consistent"
+    },
+    {
+      "wafer_id": 656540,
+      "label": "Loc",
+      "model_and_neighbors": "Edge-Loc",
+      "score": 0.7249,
+      "lot_labeled": 6,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    },
+    {
+      "wafer_id": 801510,
+      "label": "O.K.",
+      "model_and_neighbors": "Loc",
+      "score": 0.7202,
+      "lot_labeled": 5,
+      "lot_defects": 0,
+      "lot_backs_model": 0,
+      "lot_backs_label": 0,
+      "tier": "medium"
+    }
+  ]
+}
