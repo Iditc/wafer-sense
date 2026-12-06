@@ -80,7 +80,7 @@ The 638K unlabeled wafers have no true labels, so active learning is **simulated
 | 8 | Full simulation, 3 seeds | F1 vs labels-used curves | Labels needed to reach F1 0.75 per strategy (0.85 is above the probe's ceiling of ~0.80) |
 | 8b | Full-CNN check on Colab: the winning strategy vs random, 1 seed, about 4 label budgets (~8 runs, ~4 GPU hours) | Same curves with the full CNN | Same direction as day 8, or the difference written down |
 | 9 | Label check: wafers whose neighbors and model disagree with their label | Ranked list and figures of likely wrong labels | Share of suspect labels estimated |
-| 10 | **Model review gate** (see below) | Written go / no-go | Decision recorded here |
+| 10 | **Model review gate** (see below) | Written go / no-go | Done: go, metric-learning loss |
 
 **Tests:** a wafer is never selected twice; labels stay hidden until selected; the budget is respected; same seed gives the same selection; entropy and margin pick the known most uncertain sample; k-center picks spread-out points; val wafers never enter the pool.
 
@@ -152,3 +152,14 @@ Improve the original model **once**, after the features show what is actually we
 - raises new-type AUROC by at least 0.03 with no F1 loss beyond noise.
 
 **Limit:** 3 days. If v2 does not pass, `cnn_cosine` stays.
+
+**Decision (2026-12-06): go, with candidate 2 (metric-learning loss).**
+- Evidence for go: Scratch and Loc are weak in both classification and retrieval
+  (F1 0.74 / 0.81, precision@5 0.78 / 0.74), a consistent embedding weakness;
+  Center is the weakest type for new-type detection (kNN AUROC 0.72).
+- Candidate 1 skipped: the label check found little noise (0.33% of val; 2.4–2.7%
+  in Loc and Edge-Loc), and checking train labels needs several cross-validation
+  trainings, for a gain unlikely to reach +0.01 F1 (seed noise alone is ~0.003).
+- Active learning showed no model weakness: margin reached all-label F1 with 8,470 labels.
+- Plan: add the loss as an option of `train_cnn` (default path unchanged),
+  train on Colab with 2 seeds, compare with `cnn_cosine` by the rule above.
