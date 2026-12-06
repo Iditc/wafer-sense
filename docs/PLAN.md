@@ -88,7 +88,7 @@ The 638K unlabeled wafers have no true labels, so active learning is **simulated
 
 | Day | Work | Output | Done when |
 |---|---|---|---|
-| 11 | Add a metric-learning loss (supervised contrastive or ArcFace) to the CNN | Training option in `train_cnn` | Smoke test passes |
+| 11 | Add a metric-learning loss to the CNN: ArcFace (cosine head + angle margin), chosen over supervised contrastive because rare classes such as Near-full (0.1%) rarely have a same-class partner in a batch | `--loss arcface` in `train_cnn` | Done: tests and a CPU smoke run pass |
 | 12 | Train on Colab, 2 seeds; run the 4 embedding tests | Metrics and confusion matrices | Compared with `cnn_cosine` |
 | 13 | Keep or reject v2. If kept: re-freeze, rebuild index, redo thresholds | Updated frozen model | Week 3–4 checks still pass |
 | 14 | Grad-CAM for the frozen model | `src/features/explain.py` | Heatmaps for every defect type |

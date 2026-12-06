@@ -7,6 +7,7 @@ Never-seen type: --exclude Scratch (val F1 macro then counts Scratch as 0; compa
 Active-learning label set: --al-strategy margin --al-budget 4840 trains on the first
 4,840 wafers that strategy picked in the simulation (week 4, day 8b).
 Fine-tune: --init simclr_t02 starts the conv blocks from that SimCLR checkpoint instead of random weights.
+Metric learning: --loss arcface (with --margin, --scale) uses the cosine head and ArcFace loss (week 5).
 """
 import argparse
 
@@ -17,6 +18,7 @@ from torch import nn
 from src.active.full_cnn import budget_rows
 from src.config import CHECKPOINT_DIR, RANDOM_SEED
 from src.data.plot_utils import save, setup_style
+from src.models.arcface import MARGIN, SCALE, ArcFaceLoss
 from src.models.cnn import WaferCNN, count_params
 from src.models.dataset import class_weights
 from src.models.metrics import evaluate, plot_confusion, save_metrics, summary_line
@@ -43,6 +45,10 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--al-strategy", default=None, help="label set picked by this AL strategy")
     p.add_argument("--al-budget", type=int, default=None, help="number of labels of that set")
     p.add_argument("--init", default=None, help="SimCLR checkpoint name to start the conv blocks from")
+    p.add_argument("--loss", default="ce", choices=["ce", "arcface"],
+                   help="ce = plain cross-entropy (linear head); arcface = cosine head + angle margin")
+    p.add_argument("--margin", type=float, default=MARGIN, help="ArcFace angle margin (radians)")
+    p.add_argument("--scale", type=float, default=SCALE, help="ArcFace cosine scale")
     p.add_argument("--limit", type=int, default=None, help="use only N wafers per split (testing)")
     p.add_argument("--workers", type=int, default=2)
     return p.parse_args()
@@ -79,14 +85,17 @@ def main() -> None:
         rows = budget_rows(args.al_strategy, args.al_budget)
     loaders = make_loaders(args.size, args.batch_size, args.workers, args.limit,
                            args.channels, args.seed, args.label_frac, args.exclude, rows)
-    model = WaferCNN(in_channels=args.channels)
+    arcface = args.loss == "arcface"
+    model = WaferCNN(in_channels=args.channels, head="cosine" if arcface else "linear",
+                     scale=args.scale)
     if args.init is not None:
         load_encoder(model, args.init)
     print(f"{count_params(model):,} parameters | device {get_device()} | "
           f"{len(loaders['train'].dataset):,} train / {len(loaders['val'].dataset):,} val wafers")
 
     weight = None if args.no_weights else class_weights(loaders["train"].dataset.labels)
-    loss_fn = nn.CrossEntropyLoss(weight=weight)
+    loss_fn = (ArcFaceLoss(args.scale, args.margin, weight) if arcface
+               else nn.CrossEntropyLoss(weight=weight))
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     # Cosine decay: large steps early, small steps at the end so the weights settle
     scheduler = None if args.no_schedule else torch.optim.lr_scheduler.CosineAnnealingLR(
