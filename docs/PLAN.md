@@ -92,7 +92,7 @@ The 638K unlabeled wafers have no true labels, so active learning is **simulated
 | 12 | Train on Colab, 2 seeds; run the 4 embedding tests | Metrics and confusion matrices | Done: F1 0.878 / 0.888 vs 0.896 / 0.892 |
 | 13 | Keep or reject v2. If kept: re-freeze, rebuild index, redo thresholds | Updated frozen model | Done: v2 rejected, `cnn_cosine` stays |
 | 14 | Grad-CAM for the frozen model (last conv layer, 8x8, upsampled to 64x64) | `src/features/explain.py`, `gradcam_by_type.png` | Done: heatmaps for every defect type, 3 random correct val wafers each |
-| 15 | Check the heatmaps: remove the highlighted dies and measure the score drop | Faithfulness result | Heatmaps beat random removal |
+| 15 | Check the heatmaps: remove the highlighted dies and measure the score drop | Faithfulness result | Done: beat random for local patterns (macro drop 0.29 vs 0.06 at 10% repaired); not for Edge-Ring, Near-full, weak for Donut |
 
 If the gate says no-go, days 11–13 move the rest of the plan forward.
 

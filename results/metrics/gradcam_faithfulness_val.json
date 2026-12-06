@@ -1,0 +1,230 @@
+{
+  "split": "val",
+  "fracs": [
+    0.1,
+    0.2,
+    0.3,
+    0.5
+  ],
+  "n_random": 3,
+  "macro": {
+    "0.1": {
+      "gradcam_drop": 0.293,
+      "random_drop": 0.0634
+    },
+    "0.2": {
+      "gradcam_drop": 0.4938,
+      "random_drop": 0.2014
+    },
+    "0.3": {
+      "gradcam_drop": 0.6365,
+      "random_drop": 0.342
+    },
+    "0.5": {
+      "gradcam_drop": 0.7575,
+      "random_drop": 0.717
+    }
+  },
+  "per_type": {
+    "Center": {
+      "n": 100,
+      "by_frac": {
+        "0.1": {
+          "gradcam_drop": 0.6269,
+          "random_drop": 0.0453,
+          "gradcam_wins": 0.94
+        },
+        "0.2": {
+          "gradcam_drop": 0.8944,
+          "random_drop": 0.1407,
+          "gradcam_wins": 0.96
+        },
+        "0.3": {
+          "gradcam_drop": 0.9493,
+          "random_drop": 0.2896,
+          "gradcam_wins": 0.99
+        },
+        "0.5": {
+          "gradcam_drop": 0.9688,
+          "random_drop": 0.7075,
+          "gradcam_wins": 0.99
+        }
+      }
+    },
+    "Donut": {
+      "n": 78,
+      "by_frac": {
+        "0.1": {
+          "gradcam_drop": 0.0421,
+          "random_drop": 0.0076,
+          "gradcam_wins": 0.1923
+        },
+        "0.2": {
+          "gradcam_drop": 0.0983,
+          "random_drop": 0.0491,
+          "gradcam_wins": 0.3462
+        },
+        "0.3": {
+          "gradcam_drop": 0.2015,
+          "random_drop": 0.1292,
+          "gradcam_wins": 0.5
+        },
+        "0.5": {
+          "gradcam_drop": 0.5527,
+          "random_drop": 0.4799,
+          "gradcam_wins": 0.6154
+        }
+      }
+    },
+    "Edge-Loc": {
+      "n": 100,
+      "by_frac": {
+        "0.1": {
+          "gradcam_drop": 0.3232,
+          "random_drop": 0.0966,
+          "gradcam_wins": 0.76
+        },
+        "0.2": {
+          "gradcam_drop": 0.563,
+          "random_drop": 0.2627,
+          "gradcam_wins": 0.75
+        },
+        "0.3": {
+          "gradcam_drop": 0.6859,
+          "random_drop": 0.4558,
+          "gradcam_wins": 0.76
+        },
+        "0.5": {
+          "gradcam_drop": 0.7779,
+          "random_drop": 0.8192,
+          "gradcam_wins": 0.65
+        }
+      }
+    },
+    "Edge-Ring": {
+      "n": 100,
+      "by_frac": {
+        "0.1": {
+          "gradcam_drop": 0.0213,
+          "random_drop": 0.0231,
+          "gradcam_wins": 0.13
+        },
+        "0.2": {
+          "gradcam_drop": 0.067,
+          "random_drop": 0.0696,
+          "gradcam_wins": 0.12
+        },
+        "0.3": {
+          "gradcam_drop": 0.1173,
+          "random_drop": 0.1522,
+          "gradcam_wins": 0.14
+        },
+        "0.5": {
+          "gradcam_drop": 0.2621,
+          "random_drop": 0.7812,
+          "gradcam_wins": 0.11
+        }
+      }
+    },
+    "Loc": {
+      "n": 100,
+      "by_frac": {
+        "0.1": {
+          "gradcam_drop": 0.2151,
+          "random_drop": 0.042,
+          "gradcam_wins": 0.74
+        },
+        "0.2": {
+          "gradcam_drop": 0.4695,
+          "random_drop": 0.1182,
+          "gradcam_wins": 0.75
+        },
+        "0.3": {
+          "gradcam_drop": 0.5753,
+          "random_drop": 0.2426,
+          "gradcam_wins": 0.77
+        },
+        "0.5": {
+          "gradcam_drop": 0.672,
+          "random_drop": 0.611,
+          "gradcam_wins": 0.66
+        }
+      }
+    },
+    "Near-full": {
+      "n": 21,
+      "by_frac": {
+        "0.1": {
+          "gradcam_drop": 0.2374,
+          "random_drop": 0.2279,
+          "gradcam_wins": 0.7619
+        },
+        "0.2": {
+          "gradcam_drop": 0.5376,
+          "random_drop": 0.7344,
+          "gradcam_wins": 0.1905
+        },
+        "0.3": {
+          "gradcam_drop": 0.9502,
+          "random_drop": 0.9801,
+          "gradcam_wins": 0.0476
+        },
+        "0.5": {
+          "gradcam_drop": 0.9803,
+          "random_drop": 0.9803,
+          "gradcam_wins": 0.0952
+        }
+      }
+    },
+    "Random": {
+      "n": 100,
+      "by_frac": {
+        "0.1": {
+          "gradcam_drop": 0.1703,
+          "random_drop": 0.0018,
+          "gradcam_wins": 0.82
+        },
+        "0.2": {
+          "gradcam_drop": 0.5017,
+          "random_drop": 0.0512,
+          "gradcam_wins": 0.97
+        },
+        "0.3": {
+          "gradcam_drop": 0.7535,
+          "random_drop": 0.18,
+          "gradcam_wins": 0.98
+        },
+        "0.5": {
+          "gradcam_drop": 0.959,
+          "random_drop": 0.7496,
+          "gradcam_wins": 0.86
+        }
+      }
+    },
+    "Scratch": {
+      "n": 100,
+      "by_frac": {
+        "0.1": {
+          "gradcam_drop": 0.7081,
+          "random_drop": 0.0633,
+          "gradcam_wins": 0.98
+        },
+        "0.2": {
+          "gradcam_drop": 0.8192,
+          "random_drop": 0.1853,
+          "gradcam_wins": 0.97
+        },
+        "0.3": {
+          "gradcam_drop": 0.8586,
+          "random_drop": 0.3067,
+          "gradcam_wins": 0.98
+        },
+        "0.5": {
+          "gradcam_drop": 0.8875,
+          "random_drop": 0.607,
+          "gradcam_wins": 0.91
+        }
+      }
+    }
+  }
+}
