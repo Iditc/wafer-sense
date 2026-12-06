@@ -58,3 +58,11 @@ class WaferCNN(nn.Module):
 def count_params(model: nn.Module) -> int:
     """Number of trainable parameters."""
     return sum(p.numel() for p in model.parameters() if p.requires_grad)
+
+
+def load_cnn(path, device: str | torch.device = "cpu") -> WaferCNN:
+    """A trained CNN; its head type (linear or cosine) is read from the checkpoint."""
+    state = torch.load(path, map_location=device)
+    model = WaferCNN(head="linear" if "head.bias" in state else "cosine")
+    model.load_state_dict(state)
+    return model

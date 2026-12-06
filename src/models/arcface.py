@@ -29,7 +29,7 @@ class CosineHead(nn.Module):
         super().__init__()
         self.weight = nn.Parameter(torch.empty(n_classes, dim))
         nn.init.xavier_uniform_(self.weight)
-        self.scale = scale
+        self.register_buffer("scale", torch.tensor(scale))  # saved in the checkpoint
 
     def forward(self, emb: torch.Tensor) -> torch.Tensor:
         """Scaled cosine between each embedding and each class center."""

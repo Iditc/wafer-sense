@@ -14,7 +14,7 @@ from torch.utils.data import DataLoader
 from src.config import CHECKPOINT_DIR, PROCESSED_DIR
 from src.models import ae_eval
 from src.models import embed_eval as ee
-from src.models.cnn import WaferCNN
+from src.models.cnn import load_cnn
 from src.models.dataset import WaferDataset
 from src.models.metrics import OK_INDEX, plot_confusion, save_metrics, summary_line
 from src.models.simclr import SimCLR
@@ -36,8 +36,11 @@ def parse_args() -> argparse.Namespace:
 
 def load_model(kind: str, name: str, device: torch.device) -> torch.nn.Module:
     """A trained model with an embed() method."""
-    model = WaferCNN() if kind == "cnn" else SimCLR()
-    model.load_state_dict(torch.load(CHECKPOINT_DIR / f"{name}.pt", map_location=device))
+    path = CHECKPOINT_DIR / f"{name}.pt"
+    if kind == "cnn":
+        return load_cnn(path, device).to(device)
+    model = SimCLR()
+    model.load_state_dict(torch.load(path, map_location=device))
     return model.to(device)
 
 

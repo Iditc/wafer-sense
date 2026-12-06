@@ -5,7 +5,7 @@ import torch.nn.functional as F
 from torch import nn
 
 from src.models.arcface import ArcFaceLoss, CosineHead
-from src.models.cnn import WaferCNN
+from src.models.cnn import WaferCNN, load_cnn
 
 
 def centered_head() -> CosineHead:
@@ -69,3 +69,15 @@ def test_cosine_cnn_scores_stay_within_scale():
     out = model(torch.rand(4, 2, 64, 64))
     assert out.shape == (4, 9) and out.abs().max() <= 30.0 + 1e-4
     assert "head.bias" not in model.state_dict()
+
+
+def test_load_cnn_reads_the_head_type(tmp_path):
+    """A saved cosine-head CNN comes back with its head and scale; a linear one too."""
+    for head, scale in (("cosine", 16.0), ("linear", 30.0)):
+        model = WaferCNN(head=head, scale=scale).eval()
+        path = tmp_path / f"{head}.pt"
+        torch.save(model.state_dict(), path)
+        loaded = load_cnn(path).eval()
+        x = torch.rand(2, 2, 64, 64)
+        assert type(loaded.head) is type(model.head)
+        assert torch.allclose(loaded(x), model(x))

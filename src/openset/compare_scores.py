@@ -20,7 +20,7 @@ from src.config import CHECKPOINT_DIR, METRICS_DIR, PROCESSED_DIR
 from src.data.plot_utils import CLASSES
 from src.features.frozen import load_frozen_embeddings
 from src.models import embed_eval as ee
-from src.models.cnn import WaferCNN
+from src.models.cnn import load_cnn
 from src.models.dataset import WaferDataset
 from src.models.metrics import OK_INDEX
 from src.openset.holdout import holdout_runs
@@ -43,10 +43,7 @@ def run_embeddings(name: str) -> dict[str, tuple]:
     """Train and val (embedding, label) pairs of a run, extracted once and cached."""
     path = PROCESSED_DIR / f"emb_{name}.npz"
     if not path.exists():
-        model = WaferCNN()
-        model.load_state_dict(
-            torch.load(CHECKPOINT_DIR / f"{name}.pt", map_location="cpu")
-        )
+        model = load_cnn(CHECKPOINT_DIR / f"{name}.pt")
         out = {}
         for split in ("train", "val"):
             loader = DataLoader(WaferDataset(split), batch_size=512, num_workers=0)
