@@ -91,7 +91,7 @@ The 638K unlabeled wafers have no true labels, so active learning is **simulated
 | 11 | Add a metric-learning loss to the CNN: ArcFace (cosine head + angle margin), chosen over supervised contrastive because rare classes such as Near-full (0.1%) rarely have a same-class partner in a batch | `--loss arcface` in `train_cnn` | Done: tests and a CPU smoke run pass |
 | 12 | Train on Colab, 2 seeds; run the 4 embedding tests | Metrics and confusion matrices | Done: F1 0.878 / 0.888 vs 0.896 / 0.892 |
 | 13 | Keep or reject v2. If kept: re-freeze, rebuild index, redo thresholds | Updated frozen model | Done: v2 rejected, `cnn_cosine` stays |
-| 14 | Grad-CAM for the frozen model | `src/features/explain.py` | Heatmaps for every defect type |
+| 14 | Grad-CAM for the frozen model (last conv layer, 8x8, upsampled to 64x64) | `src/features/explain.py`, `gradcam_by_type.png` | Done: heatmaps for every defect type, 3 random correct val wafers each |
 | 15 | Check the heatmaps: remove the highlighted dies and measure the score drop | Faithfulness result | Heatmaps beat random removal |
 
 If the gate says no-go, days 11–13 move the rest of the plan forward.
