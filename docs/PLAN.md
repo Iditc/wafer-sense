@@ -89,8 +89,8 @@ The 638K unlabeled wafers have no true labels, so active learning is **simulated
 | Day | Work | Output | Done when |
 |---|---|---|---|
 | 11 | Add a metric-learning loss to the CNN: ArcFace (cosine head + angle margin), chosen over supervised contrastive because rare classes such as Near-full (0.1%) rarely have a same-class partner in a batch | `--loss arcface` in `train_cnn` | Done: tests and a CPU smoke run pass |
-| 12 | Train on Colab, 2 seeds; run the 4 embedding tests | Metrics and confusion matrices | Compared with `cnn_cosine` |
-| 13 | Keep or reject v2. If kept: re-freeze, rebuild index, redo thresholds | Updated frozen model | Week 3–4 checks still pass |
+| 12 | Train on Colab, 2 seeds; run the 4 embedding tests | Metrics and confusion matrices | Done: F1 0.878 / 0.888 vs 0.896 / 0.892 |
+| 13 | Keep or reject v2. If kept: re-freeze, rebuild index, redo thresholds | Updated frozen model | Done: v2 rejected, `cnn_cosine` stays |
 | 14 | Grad-CAM for the frozen model | `src/features/explain.py` | Heatmaps for every defect type |
 | 15 | Check the heatmaps: remove the highlighted dies and measure the score drop | Faithfulness result | Heatmaps beat random removal |
 
@@ -163,3 +163,20 @@ Improve the original model **once**, after the features show what is actually we
 - Active learning showed no model weakness: margin reached all-label F1 with 8,470 labels.
 - Plan: add the loss as an option of `train_cnn` (default path unchanged),
   train on Colab with 2 seeds, compare with `cnn_cosine` by the rule above.
+
+**Outcome (2026-12-06): v2 (ArcFace) rejected, `cnn_cosine` stays.**
+
+| Val metric | `cnn_cosine` / `cnn_seed1` | `cnn_arcface` / `_seed1` |
+|---|---|---|
+| F1 macro | 0.896 / 0.892 | 0.878 / 0.888 |
+| Missed defects | 3.2% / 3.6% | 2.9% / 3.8% |
+| Similar cases, precision@5 | 0.866 | 0.871 / 0.875 |
+| New type (Scratch) AUROC | 0.918 | 0.844 / 0.840 |
+| Defects caught by distance to O.K. at 1.4% false alarms | 88% | 45% / 65% |
+
+(`cnn_cosine` embedding tests: seed 42 only.)
+- F1 fell by 0.011 on average instead of rising by 0.01; new-type AUROC fell instead of rising by 0.03.
+- ArcFace tightened Loc and Edge-Loc a little (precision@5 +0.03 to +0.05) but hurt
+  the distance to O.K. and the new-type score, which the later features rely on.
+- Not under-trained: best epochs 23 and 26 of 30, val F1 had levelled off.
+- Leave-one-type-out ArcFace runs (~4 GPU hours) skipped: the cheap check already fell.
