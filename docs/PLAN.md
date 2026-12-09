@@ -1,6 +1,6 @@
 # WaferSense Plan
 
-Remaining work after weeks 1–2, in 32 working days (day 0 to day 30, plus day 3b). Days are work units, not calendar dates.
+Remaining work after weeks 1–2, in 33 working days (day 0 to day 31, plus day 3b). Days are work units, not calendar dates.
 
 ## Where we stand
 
@@ -17,7 +17,7 @@ Remaining work after weeks 1–2, in 32 working days (day 0 to day 30, plus day 
 
 ## Rules for the whole plan
 
-- Test set stays closed until day 29 and is used once.
+- Test set stays closed until day 30 and is used once, with the metrics fixed in advance (see Test-set evaluation).
 - Model choice: highest val F1 macro among models that miss at most 4% of defects.
 - Seed noise is about 0.003 in F1 macro; smaller gaps do not count.
 - Every model run reports a confusion matrix and precision, recall and F1.
@@ -100,39 +100,57 @@ If the gate says no-go, days 11–13 move the rest of the plan forward.
 
 ## Week 6: Lot-level detection and yield
 
+**Plan review (2026-12-09), checked on the data:** 77% of lots have no labels and only 10% are fully labeled, so lot rates cannot come from labels; labeled lots are also defect-heavy (39% have more than half defective wafers), so a label-based "normal rate" would be inflated. WM-811K has no time stamps or tool ids (lot names are only `lot1` … `lot47543`), so CUSUM across lots has no real order to run on and is dropped.
+
 | Day | Work | Output | Done when |
 |---|---|---|---|
-| 16 | Normal per-lot defect rates by type | Baseline statistics | Baseline built from train lots only |
-| 17 | Excursion detector: binomial test and CUSUM across lots | `src/features/excursion.py` | Runs on all val lots |
-| 18 | Evaluate with **injected** excursions, since real ones are not labeled | Detection rate vs false alerts | Operating point chosen |
-| 19 | Yield impact: dies lost per wafer and per lot | `src/features/yield_impact.py` | Totals match the die counts |
-| 20 | One `analyze_wafer()` report combining all features, plus **similar-lot search**: each lot summarized as one vector (mean embedding and defect-type mix), nearest past lots returned | Structured JSON per wafer; `similar_lots()` | Works end to end on val wafers; a val lot's nearest past lots share its main defect type |
+| 16 | Run the frozen model on **all** 811K wafers (CPU; build the 64×64 cache of all wafers). Per-lot defect rates by type from the predictions, baseline from train lots only. Yield impact in the same pass: dies lost per wafer and per lot | Predictions parquet, `src/features/lot_stats.py` | Every wafer predicted once; baseline from train lots only; dies lost match the die counts; label-based vs prediction-based rate compared on fully labeled lots |
+| 17 | Excursion detector: binomial test of a lot's rate per type against the baseline, plus a **within-lot run test** (same defect on consecutive wafer indices: a tool going bad hits wafers in a row) | `src/features/excursion.py` | Runs on all val lots |
+| 18 | Evaluate with **injected** excursions of both kinds (raised rate, consecutive run), since real ones are not labeled | Detection rate vs false alerts | Operating point chosen on val |
+| 19 | **Similar-lot search:** each lot summarized as one vector (mean embedding and defect-type mix), nearest past lots returned. Half day: deck for weeks 4–5 (active learning, model v2, Grad-CAM). Check AWS Bedrock access for Claude (account, model access, cost); fallback is the Anthropic API | `similar_lots()`, deck | A val lot's nearest past lots share its main defect type; Bedrock answers one test call |
+| 20 | One `analyze_wafer()` report combining all features, including the Grad-CAM heatmap with a per-type trust flag from day 15 | Structured JSON per wafer | Works end to end on val wafers |
 
-**Tests:** normal synthetic lots raise no alert at the expected rate; an injected excursion is detected; empty and one-wafer lots do not crash; dies lost equal a hand-counted map; `analyze_wafer()` output follows a fixed schema; a lot vector does not depend on wafer order; similar-lot search returns only train lots and never the query lot. **Integration:** wafer in, complete report out.
+**Tests:** every wafer gets exactly one prediction; normal synthetic lots raise no alert at the expected rate; an injected rate excursion and an injected run of consecutive wafers are detected; the run test ignores the same defects spread out of order; empty and one-wafer lots do not crash; dies lost equal a hand-counted map; `analyze_wafer()` output follows a fixed schema; a lot vector does not depend on wafer order; similar-lot search returns only train lots and never the query lot. **Integration:** wafer in, complete report out.
 
 ## Week 7: LLM agent
 
 | Day | Work | Output | Done when |
 |---|---|---|---|
-| 21 | Root-cause knowledge base from literature, with sources | Pattern-to-cause table | Every entry has a citation |
-| 22 | Agent tools: classify, similar cases, new-type check, lot history, yield | `src/agent/tools.py` | Each tool tested alone |
+| 21 | Root-cause knowledge base from literature, with sources | Pattern-to-cause table | Every entry has a citation that was checked |
+| 22 | Agent tools: classify, similar cases, new-type check, Grad-CAM (with its trust flag), lot history, yield | `src/agent/tools.py` | Each tool tested alone |
 | 23 | Agent on Claude via AWS Bedrock | `src/agent/agent.py` | Full report for one wafer |
-| 24 | Evaluate on a fixed case set: grounding, citations, correct tool use | Scored results | Unsupported claims measured |
-| 25 | Guardrails: uncertainty wording, cost and latency limits | Final agent | Says "unknown" on unseen patterns |
+| 24 | Evaluate on a fixed case set: grounding, citations, correct tool use. **MLflow** tracks each agent version (prompt, tools, model) with its scores, cost and latency; past training runs are imported from their JSON metrics so the whole project is in one place | Scored results, MLflow runs | Unsupported claims measured; every agent version logged |
+| 25 | Guardrails: uncertainty wording, cost and latency limits. Half day: deck for weeks 6–7 | Final agent, deck | Says "unknown" on unseen patterns; says a heatmap is unreliable for Edge-Ring, Near-full and Donut |
 
-**Tests:** each tool validates its input and output; a mocked LLM drives the tool loop; tool errors and Bedrock timeouts are handled; the step limit stops endless loops; every cause in a report has a source from the knowledge base. **Evaluation:** a small fixed case set runs with the real model before each agent change.
+**Tests:** each tool validates its input and output; the Grad-CAM tool returns its trust flag; a mocked LLM drives the tool loop; tool errors and Bedrock timeouts are handled; the step limit stops endless loops; every cause in a report has a source from the knowledge base; MLflow logging is mocked in unit tests. **Evaluation:** a small fixed case set runs with the real model before each agent change.
 
 ## Week 8: Product and final evaluation
 
 | Day | Work | Output | Done when |
 |---|---|---|---|
-| 26 | FastAPI service, MLflow run tracking | `src/api/` | `/analyze` returns a report |
+| 26 | FastAPI service: `/analyze`, `/health`; input validation (map shape, values 0/1/2, size limit) | `src/api/` | `/analyze` returns a report; invalid maps are rejected |
 | 27 | Streamlit interface for engineers | Demo app | Full flow from upload to report |
-| 28 | Docker and AWS (ECR, ECS Fargate, S3) | Deployed service | Public health check passes |
-| 29 | Recheck model limits on val, then **one test-set evaluation** | Final metrics | Reported as measured, with no retuning |
-| 30 | README, deck page numbers, demo video | Portfolio-ready project | A new reader can follow and run it |
+| 28 | **Security hardening:** API key, rate limit, cost cap on Bedrock calls, secrets only from the environment or AWS Secrets Manager, least-privilege IAM role, no secrets in the image | Hardened service | Security tests pass; image scan shows no secrets |
+| 29 | Docker and AWS (ECR, ECS Fargate, S3); budget alarm; service stopped or scaled to zero after the demo | Deployed service | Public health check passes |
+| 30 | Recheck model limits on val, then **one test-set evaluation** (see below) | Final metrics | Reported as measured, with no retuning |
+| 31 | README, demo video, final deck | Portfolio-ready project | A new reader can follow and run it |
 
-**Tests:** API success and error responses, including invalid wafer maps; the Docker image builds and `/health` responds in CI; a post-deployment smoke test calls the live service. **Before day 29:** all tests and model checks must pass, because the test set is opened only once.
+**Tests:** API success and error responses, including invalid wafer maps; requests without the API key are refused; the rate limit answers 429; the Docker image builds and `/health` responds in CI; a post-deployment smoke test calls the live service. **Before day 30:** all tests and model checks must pass, because the test set is opened only once.
+
+## Test-set evaluation (fixed on 2026-12-09, before any test result)
+
+Every threshold and operating point comes from val; nothing is retuned on test. Measured once on day 30:
+
+| Feature | Test metric |
+|---|---|
+| Classifier (frozen `cnn_cosine`) | F1 macro, per-class precision / recall / F1, confusion matrix, missed-defect and false-alarm rates |
+| Similar cases | precision@5 per type and macro, gallery = labeled train wafers |
+| Distance to O.K. | AUROC; missed defects at the val false-alarm rate |
+| New-type detection | kNN distance on the 8 held-out models' test embeddings: AUROC per type and macro; share caught at the val threshold |
+| Grad-CAM | Deletion test at 10% repaired: Grad-CAM vs random drop per type |
+| Excursions | Detection rate and false alerts on lots injected into test lots, at the val operating point |
+
+The agent is not scored on test: it has its own fixed case set (day 24).
 
 ## Model review gate (day 10)
 
