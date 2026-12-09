@@ -1,0 +1,93 @@
+{
+  "labeled_val_f1_check": 0.8955,
+  "n_lots": {
+    "train": 32295,
+    "val": 6985
+  },
+  "baseline_train": {
+    "Center": {
+      "pooled_rate": 0.02881,
+      "lot_q50": 0.0,
+      "lot_q95": 0.25,
+      "lot_q99": 0.84,
+      "dispersion": 7.49
+    },
+    "Donut": {
+      "pooled_rate": 0.00144,
+      "lot_q50": 0.0,
+      "lot_q95": 0.0,
+      "lot_q99": 0.04,
+      "dispersion": 6.83
+    },
+    "Edge-Loc": {
+      "pooled_rate": 0.0371,
+      "lot_q50": 0.0,
+      "lot_q95": 0.24,
+      "lot_q99": 1.0,
+      "dispersion": 4.24
+    },
+    "Edge-Ring": {
+      "pooled_rate": 0.02549,
+      "lot_q50": 0.0,
+      "lot_q95": 0.08,
+      "lot_q99": 1.0,
+      "dispersion": 12.53
+    },
+    "Loc": {
+      "pooled_rate": 0.04125,
+      "lot_q50": 0.0,
+      "lot_q95": 0.2308,
+      "lot_q99": 1.0,
+      "dispersion": 8.99
+    },
+    "Near-full": {
+      "pooled_rate": 0.0066,
+      "lot_q50": 0.0,
+      "lot_q95": 0.0,
+      "lot_q99": 1.0,
+      "dispersion": 15.67
+    },
+    "Random": {
+      "pooled_rate": 0.00988,
+      "lot_q50": 0.0,
+      "lot_q95": 0.04,
+      "lot_q99": 0.7861,
+      "dispersion": 9.59
+    },
+    "Scratch": {
+      "pooled_rate": 0.01062,
+      "lot_q50": 0.0,
+      "lot_q95": 0.04,
+      "lot_q99": 0.2,
+      "dispersion": 5.65
+    }
+  },
+  "yield_train": {
+    "wafer_yield_mean": 0.9029,
+    "dies_lost_per_wafer_mean": 122.9,
+    "lot_yield_q05_q50_q95": [
+      0.6971,
+      0.9233,
+      0.9994
+    ],
+    "dies_lost_per_lot_mean": 2158.2,
+    "wafer_yield_by_predicted_type": {
+      "Center": 0.7598,
+      "Donut": 0.6962,
+      "Edge-Loc": 0.8042,
+      "Edge-Ring": 0.8521,
+      "Loc": 0.9136,
+      "Near-full": 0.2242,
+      "Random": 0.5166,
+      "Scratch": 0.9295,
+      "O.K.": 0.9231
+    }
+  },
+  "label_bias_train": {
+    "defect_share_labeled_wafers_by_label": 0.1477,
+    "defect_share_all_wafers_by_model": 0.1612,
+    "fully_labeled_lots": 3294,
+    "lot_defect_share_mean_abs_diff": 0.0138,
+    "lot_defect_share_corr": 0.9957
+  }
+}
