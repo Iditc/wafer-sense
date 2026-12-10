@@ -12,5 +12,8 @@ torch>=2.2
 # Week 3: similar-case search
 faiss-cpu>=1.9
 
+# Week 6: lot-level statistics (beta-binomial)
+scipy>=1.11
+
 # Added in later weeks: torchvision, pytorch-ood, hdbscan,
 # grad-cam, mlflow, fastapi, streamlit, boto3
