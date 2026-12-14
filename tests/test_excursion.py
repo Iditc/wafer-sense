@@ -10,13 +10,13 @@ from scipy import stats
 from src.features import excursion as ex
 
 
-def brute_run_pvalue(n: int, k: int, run: int) -> float:
-    """Share of all placements of k marks among n with a run >= run."""
+def brute_run_pvalue(n: int, k: int, run: int, gaps: int) -> float:
+    """Share of all placements of k marks among n whose best stretch reaches `run`."""
     hits = 0
     for pos in combinations(range(n), k):
         flags = np.zeros(n, dtype=bool)
         flags[list(pos)] = True
-        hits += ex.longest_run(flags)[0] >= run
+        hits += ex.gapped_run(flags, gaps)[0] >= run
     return hits / comb(n, k)
 
 
@@ -26,10 +26,20 @@ def test_longest_run_length_and_start():
     assert ex.longest_run(np.zeros(4, dtype=bool)) == (0, -1)
 
 
+def test_gapped_run_bridges_one_missed_wafer_only():
+    """Runs split by one other wafer join; a gap of two does not."""
+    flags = np.array([1, 1, 0, 1, 1, 1, 0, 0, 1], dtype=bool)
+    assert ex.gapped_run(flags, 1) == (5, [0, 1, 3, 4, 5])
+    assert ex.gapped_run(flags, 0) == (3, [3, 4, 5])
+    assert ex.gapped_run(np.zeros(3, dtype=bool), 1) == (0, [])
+
+
 def test_run_pvalue_matches_brute_force():
-    """The exact formula equals counting every placement."""
-    for n, k, run in ((8, 3, 2), (8, 3, 3), (10, 4, 2), (9, 5, 3)):
-        assert abs(ex.run_pvalue(n, k, run) - brute_run_pvalue(n, k, run)) < 1e-12
+    """The dynamic programme equals counting every placement, with and without a gap."""
+    for n, k, run in ((8, 3, 2), (8, 3, 3), (10, 4, 2), (9, 5, 3), (10, 5, 4)):
+        for gaps in (0, 1):
+            got = ex.run_pvalue(n, k, run, gaps)
+            assert abs(got - brute_run_pvalue(n, k, run, gaps)) < 1e-12
 
 
 def test_run_pvalue_edge_cases_and_example():
@@ -37,7 +47,8 @@ def test_run_pvalue_edge_cases_and_example():
     assert ex.run_pvalue(10, 3, 1) == 1.0
     assert ex.run_pvalue(10, 3, 4) == 0.0
     assert ex.run_pvalue(6, 6, 6) == 1.0
-    assert abs(ex.run_pvalue(25, 5, 5) - 21 / comb(25, 5)) < 1e-15
+    assert abs(ex.run_pvalue(25, 5, 5, gaps=0) - 21 / comb(25, 5)) < 1e-15
+    assert ex.run_pvalue(25, 5, 5, gaps=1) > ex.run_pvalue(25, 5, 5, gaps=0)
 
 
 def test_rate_pvalue_is_one_for_zero_and_falls_with_k():
@@ -64,7 +75,7 @@ def test_spread_lots_make_the_rate_test_less_alarmed_than_binomial():
 
 
 def test_detect_reports_counts_and_the_run_wafers():
-    """Lot A has Center on wafers 3-5 in a row; lot B has no defects and no rows."""
+    """Lot A has Center on wafers 1, 3-5; lot B has no defects and no rows."""
     pred = pd.DataFrame(
         {
             "lot_name": ["A"] * 6 + ["B"] * 3,
@@ -78,9 +89,10 @@ def test_detect_reports_counts_and_the_run_wafers():
     det = ex.detect(pred, params)
     assert det["lot_name"].tolist() == ["A"]
     row = det.iloc[0]
-    assert row["k"] == 4 and row["n"] == 6 and row["run"] == 3
-    assert row["run_wafers"] == [3, 4, 5]
-    assert row["run_p"] == ex.run_pvalue(6, 4, 3) and row["rate_p"] < 1
+    # wafers 1, 3, 4, 5 are Center: one missed wafer (2) is bridged
+    assert row["k"] == 4 and row["n"] == 6 and row["run"] == 4
+    assert row["run_wafers"] == [1, 3, 4, 5]
+    assert row["run_p"] == ex.run_pvalue(6, 4, 4) and row["rate_p"] < 1
 
 
 def test_binomial_flags_clustered_lots_that_share_one_rate():
